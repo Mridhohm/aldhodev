@@ -3,11 +3,42 @@ import { useState, useEffect } from 'react';
 export default function App() {
   const [copied, setCopied] = useState(false);
   const [theme, setTheme] = useState('light');
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [mousePos, setMousePos] = useState({ x: -400, y: -400 });
   const email = "aldho.development@gmail.com";
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  // Track scroll progress for sleek top progress bar
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalScroll = document.documentElement.scrollTop;
+      const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scroll = windowHeight > 0 ? (totalScroll / windowHeight) * 100 : 0;
+      setScrollProgress(scroll);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Track cursor position for smooth interactive ambient spotlight
+  useEffect(() => {
+    let rafId;
+    const handlePointerMove = (e) => {
+      rafId = requestAnimationFrame(() => {
+        setMousePos({ x: e.clientX, y: e.clientY });
+      });
+    };
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   const toggleTheme = () => {
     setTheme(prev => prev === 'light' ? 'dark' : 'light');
@@ -16,7 +47,7 @@ export default function App() {
   const handleCopy = () => {
     navigator.clipboard.writeText(email);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setTimeout(() => setCopied(false), 2200);
   };
 
   const projects = [
@@ -25,7 +56,6 @@ export default function App() {
       title: "DVF Plumbing & Gas",
       location: "Ellenbrook, Western Australia",
       pill: "DVF PLUMBING",
-      bgAccent: "#E5F77D",
       tags: ["React 19", "Vite", "Local SEO", "High Conversion"],
       description: "Western Australia's premier licensed plumbing & gas platform. Engineered for maximum quote conversions and local search dominance.",
       image: "/dvf.jpg",
@@ -37,7 +67,6 @@ export default function App() {
       title: "Lowtide Plumbing & Gasfitting",
       location: "Geelong & Armstrong Creek, Victoria",
       pill: "LOWTIDE GAS",
-      bgAccent: "#38BDF8",
       tags: ["React", "Vanilla CSS", "Mobile First", "0.4s TTI"],
       description: "Sleek service portal for Geelong & Armstrong Creek. Features instant booking components and zero layout shift on mobile devices.",
       image: "/lowtide.jpg",
@@ -49,7 +78,6 @@ export default function App() {
       title: "Sheet Hot Roofing",
       location: "Melbourne, Australia",
       pill: "SHEET HOT ROOFING",
-      bgAccent: "#FB923C",
       tags: ["HTML5", "Modern CSS", "Micro-Interactions", "Lead Capture"],
       description: "High-impact trade website for Melbourne Colorbond roofing specialists with prominent CTAs and instant quote dispatch.",
       image: "/sheethot.jpg",
@@ -61,24 +89,53 @@ export default function App() {
   const internationalPerks = [
     {
       num: "01",
-      title: "Async-First Communication",
-      desc: "Fast, clear collaboration across international timezones. High-resolution Loom walk-throughs, immediate staging links, and crystal-clear sprint updates."
+      title: "Async-First & Global Reach",
+      desc: "Streamlined collaboration across US, Australia, and European timezones. Crystal-clear Loom video walk-throughs, continuous staging links, and transparent milestones."
     },
     {
       num: "02",
-      title: "Sub-500ms Edge Architecture",
-      desc: "Zero bloated WordPress themes. We handcraft bespoke React 19 + Vite web apps distributed globally on edge CDN nodes for instantaneous loading."
+      title: "Sub-500ms Edge Performance",
+      desc: "Zero bloated WordPress themes. We handcraft bespoke React 19 + Vite web apps deployed on global edge CDN nodes for lightning-fast loads worldwide."
     },
     {
       num: "03",
-      title: "Built for Lead Conversion",
-      desc: "Every layout, button, and typography choice is engineered to convert incoming traffic into booked jobs, client inquiries, and high-value contracts."
+      title: "Engineered for Conversion",
+      desc: "Every visual hierarchy, CTA placement, and typography choice is designed to convert visitors into booked client consultations and high-ticket service quotes."
     }
+  ];
+
+  const marqueeItems = [
+    "WORLDWIDE CLIENTS",
+    "0.4s AVERAGE TTI",
+    "100% LIGHTHOUSE SCORE",
+    "REACT 19 ARCHITECTURE",
+    "ZERO TEMPLATE BLOAT",
+    "HIGH-CONVERSION DESIGN",
+    "AUSTRALIA & GLOBAL TRADES",
+    "EDGE CDN SPEED",
+    "LOCAL SEARCH DOMINANCE"
   ];
 
   return (
     <div className="site-wrapper">
-      {/* Live Animated Background Layer */}
+      {/* Sleek Top Scroll Progress Bar */}
+      <div 
+        className="scroll-progress-bar" 
+        style={{ transform: `scaleX(${scrollProgress / 100})` }}
+        aria-hidden="true"
+      />
+
+      {/* Interactive Cursor Spotlight (Monochrome Ambient Glow) */}
+      <div 
+        className="mouse-spotlight" 
+        style={{ 
+          left: `${mousePos.x}px`, 
+          top: `${mousePos.y}px` 
+        }} 
+        aria-hidden="true"
+      />
+
+      {/* Live Animated Background Layer: Monochrome Black/Charcoal Orbs */}
       <div className="ambient-bg-layer" aria-hidden="true">
         <div className="ambient-dot-grid"></div>
         <div className="ambient-orb ambient-orb-1"></div>
@@ -118,7 +175,7 @@ export default function App() {
         )}
       </button>
 
-      {/* Top Meta Bar: Worldwide Only as requested */}
+      {/* Top Meta Bar: Clean Worldwide Header */}
       <header className="top-meta-bar">
         <div className="meta-location">WORLDWIDE</div>
         <div>
@@ -131,7 +188,7 @@ export default function App() {
         <div className="container">
           <h1 className="hero-main-title">ALDHODEV</h1>
 
-          {/* Spencer Gabor Style: Balanced, Fanned Card Showcase */}
+          {/* Spencer Gabor Style: Balanced, Fanned Card Showcase with Live Bobbing */}
           <div className="tilted-stack-container">
             <div className="tilted-fan-row">
               {/* Card 1: DVF Plumbing */}
@@ -142,7 +199,7 @@ export default function App() {
                 className="fanned-card fanned-card-1"
                 title={`${projects[0].title} — Live Site`}
               >
-                <div className="fanned-card-inner" style={{ background: '#E4F67B' }}>
+                <div className="fanned-card-inner">
                   <div className="fanned-img-box">
                     <img src={projects[0].image} alt={projects[0].title} className="fanned-img" />
                   </div>
@@ -158,7 +215,7 @@ export default function App() {
                 className="fanned-card fanned-card-2"
                 title={`${projects[1].title} — Live Site`}
               >
-                <div className="fanned-card-inner" style={{ background: '#38BDF8' }}>
+                <div className="fanned-card-inner">
                   <div className="fanned-img-box">
                     <img src={projects[1].image} alt={projects[1].title} className="fanned-img" />
                   </div>
@@ -174,7 +231,7 @@ export default function App() {
                 className="fanned-card fanned-card-3"
                 title={`${projects[2].title} — Live Site`}
               >
-                <div className="fanned-card-inner" style={{ background: '#FB923C' }}>
+                <div className="fanned-card-inner">
                   <div className="fanned-img-box">
                     <img src={projects[2].image} alt={projects[2].title} className="fanned-img" />
                   </div>
@@ -182,10 +239,10 @@ export default function App() {
                 </div>
               </a>
 
-              {/* Card 4: Signature Spencer Gabor Styled Statement Card */}
+              {/* Card 4: Spencer Gabor Styled Statement Card */}
               <div className="fanned-card fanned-card-4">
                 <div className="fanned-card-inner fanned-stat-card">
-                  <div className="stat-card-badge">STANDARD</div>
+                  <div className="stat-card-badge">BENCHMARK</div>
                   <div className="stat-card-number">0.4s</div>
                   <div className="stat-card-label">AVERAGE TTI</div>
                   <div className="stat-card-sub">ZERO TEMPLATE BLOAT</div>
@@ -195,23 +252,25 @@ export default function App() {
           </div>
 
           <h2 className="hero-ghost-title">WEB STUDIO & DIGITAL EXPERIENCES</h2>
+        </div>
+      </section>
 
-          {/* Capabilities & Ticker */}
-          <div className="clients-section">
-            <div className="clients-title">CAPABILITIES & STANDARDS INCLUDE</div>
-            <div className="clients-list">
-              <span>REACT 19</span>
-              <span className="dot-sep">•</span>
-              <span>VITE & NEXT.JS</span>
-              <span className="dot-sep">•</span>
-              <span>&lt;500MS LOAD TIME</span>
-              <span className="dot-sep">•</span>
-              <span>LOCAL SEO DOMINANCE</span>
-              <span className="dot-sep">•</span>
-              <span>AUSTRALIA & GLOBAL TRADES</span>
-              <span className="dot-sep">•</span>
-              <span>ZERO TEMPLATE BLOAT</span>
-            </div>
+      {/* Interactive Infinite Running Marquee Ribbon */}
+      <section className="marquee-ribbon-wrapper" aria-label="Capabilities ticker">
+        <div className="marquee-track">
+          <div className="marquee-content">
+            {marqueeItems.map((item, idx) => (
+              <span key={`a-${idx}`} className="marquee-item">
+                {item} <span className="marquee-star">✦</span>
+              </span>
+            ))}
+          </div>
+          <div className="marquee-content" aria-hidden="true">
+            {marqueeItems.map((item, idx) => (
+              <span key={`b-${idx}`} className="marquee-item">
+                {item} <span className="marquee-star">✦</span>
+              </span>
+            ))}
           </div>
         </div>
       </section>
@@ -234,18 +293,15 @@ export default function App() {
                   className="featured-card-media"
                 >
                   <img src={item.image} alt={item.title} className="featured-card-img" />
+                  <div className="card-shine-effect"></div>
                 </a>
 
                 {/* Pill Tag */}
                 <div className="featured-pill">{item.pill}</div>
 
-                <div style={{ marginTop: '0.6rem' }}>
-                  <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main)' }}>
-                    {item.title}
-                  </h3>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-faded)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: '0.2rem' }}>
-                    {item.location}
-                  </div>
+                <div style={{ marginTop: '0.75rem' }}>
+                  <h3 className="featured-card-title">{item.title}</h3>
+                  <div className="featured-card-loc">{item.location}</div>
                 </div>
 
                 <p className="featured-card-desc">{item.description}</p>
@@ -257,7 +313,7 @@ export default function App() {
                   className="featured-live-btn"
                 >
                   <span>Launch Live Site</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
                     <polyline points="7 7 17 7 17 17"></polyline>
                   </svg>
