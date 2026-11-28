@@ -881,143 +881,151 @@ button {
 }
 
 /* ========================================================
-   Interactive Proof of Performance Benchmark Section
+   Editorial Engineering Benchmarks (Spencer Gabor Style)
    ======================================================== */
 .proof-section {
-  padding: 6rem 0;
+  padding: 6.5rem 0;
   background: var(--bg-subtle);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
 
-.lighthouse-score-row {
+.benchmark-stat-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
-  max-width: 980px;
+  max-width: 1080px;
   margin: 0 auto 3rem auto;
 }
 
-.score-badge {
+.benchmark-stat-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 20px;
-  padding: 1.75rem 1rem;
-  text-align: center;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+  padding: 2rem 1.5rem;
+  text-align: left;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
   transition: var(--transition);
-}
-
-.score-badge:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--card-shadow);
-  border-color: #10B981;
-}
-
-.score-circle {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  border: 3.5px solid #10B981;
-  background: rgba(16, 185, 129, 0.08);
   display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 0.85rem auto;
-  font-family: var(--font-heading);
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: #10B981;
-  box-shadow: 0 0 16px rgba(16, 185, 129, 0.2);
+  flex-direction: column;
 }
 
-.score-title {
+.benchmark-stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--card-shadow);
+  border-color: var(--text-main);
+}
+
+.benchmark-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  margin-bottom: 0.75rem;
+}
+
+.benchmark-label {
   font-family: var(--font-heading);
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--text-muted);
+  margin-bottom: 0.5rem;
 }
 
-/* Side-by-Side Comparison Card */
-.comparison-card {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 2rem;
+.benchmark-detail {
+  font-size: 0.88rem;
+  color: var(--text-faded);
+  line-height: 1.45;
+  margin-top: auto;
+}
+
+/* Minimalist Architectural Comparison Matrix */
+.benchmark-matrix-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--card-radius);
-  padding: 2.5rem;
+  overflow: hidden;
   box-shadow: var(--card-shadow);
   max-width: 1080px;
   margin: 0 auto;
 }
 
-.comparison-side {
-  padding: 1rem;
+.matrix-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
-.comparison-header {
-  margin-bottom: 1.25rem;
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
 }
 
-.comparison-tag {
+.matrix-table th {
+  padding: 1.25rem 1.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.matrix-highlight-col {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="dark"] .matrix-highlight-col {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.matrix-brand-tag {
   display: inline-block;
-  padding: 0.2rem 0.65rem;
-  border-radius: 6px;
-  background: var(--bg-secondary);
-  font-family: var(--font-heading);
-  font-size: 0.7rem;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  padding: 0.28rem 0.75rem;
+  border-radius: 100px;
+  font-size: 0.72rem;
   font-weight: 700;
-  color: var(--text-muted);
   letter-spacing: 0.08em;
-  margin-bottom: 0.5rem;
 }
 
-.comparison-tag-accent {
-  background: rgba(16, 185, 129, 0.15);
-  color: #10B981;
-}
-
-.comparison-header h4 {
+.matrix-table td {
+  padding: 1.25rem 1.75rem;
+  border-bottom: 1px solid var(--border);
   font-family: var(--font-heading);
-  font-size: 1.35rem;
+  font-size: 0.92rem;
+  transition: background-color 0.2s ease;
+}
+
+.matrix-table tr:last-child td {
+  border-bottom: none;
+}
+
+.matrix-table tr:hover td {
+  background: var(--bg-subtle);
+}
+
+.matrix-spec-name {
   font-weight: 700;
   color: var(--text-main);
 }
 
-.comparison-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.comparison-list li {
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
+.matrix-legacy-cell {
+  color: var(--text-muted);
   font-weight: 500;
-  color: var(--text-muted);
 }
 
-.comparison-aldhodev .comparison-list li {
+.matrix-aldho-cell {
   color: var(--text-main);
-  font-weight: 600;
-}
-
-.comparison-divider {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 /* ========================================================
@@ -1456,16 +1464,8 @@ button {
   .advantage-grid {
     grid-template-columns: 1fr;
   }
-  .lighthouse-score-row {
+  .benchmark-stat-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .comparison-card {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    padding: 1.75rem;
-  }
-  .comparison-divider {
-    margin: 0 auto;
   }
   .fanned-card {
     width: 180px;
@@ -1503,6 +1503,13 @@ button {
   .contact-social-links {
     flex-direction: column;
     gap: 0.75rem;
+  }
+  .benchmark-stat-grid {
+    grid-template-columns: 1fr;
+  }
+  .matrix-table th, .matrix-table td {
+    padding: 1rem 1.15rem;
+    font-size: 0.82rem;
   }
   .scope-builder-box {
     padding: 1.5rem 1.2rem;
