@@ -25,6 +25,7 @@ export default function App() {
       title: "DVF Plumbing & Gas",
       location: "Ellenbrook, Western Australia",
       pill: "DVF PLUMBING",
+      bgAccent: "#E5F77D",
       tags: ["React 19", "Vite", "Local SEO", "High Conversion"],
       description: "Western Australia's premier licensed plumbing & gas platform. Engineered for maximum quote conversions and local search dominance.",
       image: "/dvf.jpg",
@@ -36,6 +37,7 @@ export default function App() {
       title: "Lowtide Plumbing & Gasfitting",
       location: "Geelong & Armstrong Creek, Victoria",
       pill: "LOWTIDE GAS",
+      bgAccent: "#38BDF8",
       tags: ["React", "Vanilla CSS", "Mobile First", "0.4s TTI"],
       description: "Sleek service portal for Geelong & Armstrong Creek. Features instant booking components and zero layout shift on mobile devices.",
       image: "/lowtide.jpg",
@@ -47,6 +49,7 @@ export default function App() {
       title: "Sheet Hot Roofing",
       location: "Melbourne, Australia",
       pill: "SHEET HOT ROOFING",
+      bgAccent: "#FB923C",
       tags: ["HTML5", "Modern CSS", "Micro-Interactions", "Lead Capture"],
       description: "High-impact trade website for Melbourne Colorbond roofing specialists with prominent CTAs and instant quote dispatch.",
       image: "/sheethot.jpg",
@@ -58,23 +61,31 @@ export default function App() {
   const internationalPerks = [
     {
       num: "01",
-      title: "Async-First & Global Reach",
-      desc: "Seamless collaboration across US, Australia, and European timezones. Clear Loom updates, rapid staging links, and transparent milestones."
+      title: "Async-First Communication",
+      desc: "Fast, clear collaboration across international timezones. High-resolution Loom walk-throughs, immediate staging links, and crystal-clear sprint updates."
     },
     {
       num: "02",
-      title: "Sub-500ms Edge Performance",
-      desc: "Zero bloated WordPress themes. We handcraft lean React + Vite architectures deployed to global CDNs for blazing load speeds anywhere in the world."
+      title: "Sub-500ms Edge Architecture",
+      desc: "Zero bloated WordPress themes. We handcraft bespoke React 19 + Vite web apps distributed globally on edge CDN nodes for instantaneous loading."
     },
     {
       num: "03",
-      title: "Conversion-Focused Engineering",
-      desc: "Built to turn traffic into high-value inquiries. Fast quote dispatchers, frictionless mobile touch targets, and targeted local SEO architecture."
+      title: "Built for Lead Conversion",
+      desc: "Every layout, button, and typography choice is engineered to convert incoming traffic into booked jobs, client inquiries, and high-value contracts."
     }
   ];
 
   return (
     <div className="site-wrapper">
+      {/* Live Animated Background Layer */}
+      <div className="ambient-bg-layer" aria-hidden="true">
+        <div className="ambient-dot-grid"></div>
+        <div className="ambient-orb ambient-orb-1"></div>
+        <div className="ambient-orb ambient-orb-2"></div>
+        <div className="ambient-orb ambient-orb-3"></div>
+      </div>
+
       {/* Floating Status Badge (Top Right) */}
       <div className="floating-avatar">
         <span className="status-dot"></span>
@@ -107,9 +118,9 @@ export default function App() {
         )}
       </button>
 
-      {/* Top Meta Bar */}
+      {/* Top Meta Bar: Worldwide Only as requested */}
       <header className="top-meta-bar">
-        <div className="meta-location">WORLDWIDE DIGITAL STUDIO • JAKARTA / SYDNEY / AUSTIN</div>
+        <div className="meta-location">WORLDWIDE</div>
         <div>
           <a href={`mailto:${email}`} className="meta-email-link">{email}</a>
         </div>
@@ -120,27 +131,64 @@ export default function App() {
         <div className="container">
           <h1 className="hero-main-title">ALDHODEV</h1>
 
-          {/* Spencer Gabor Tilted Card Stack Showcase */}
+          {/* Spencer Gabor Style: Balanced, Fanned Card Showcase */}
           <div className="tilted-stack-container">
-            <div className="tilted-stack">
-              {projects.map((p, index) => (
-                <a
-                  key={p.id}
-                  href={p.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`tilted-card tilted-card-${index + 1}`}
-                  title={`${p.title} — Click to visit live site`}
-                >
-                  <img src={p.image} alt={p.title} className="tilted-card-img" />
-                  <div className="tilted-card-badge">{p.pill}</div>
-                </a>
-              ))}
-              {/* Extra bonus card for depth */}
-              <div className="tilted-card tilted-card-4" style={{ background: 'var(--pill-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem', textAlign: 'center' }}>
-                <div>
-                  <div style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', lineHeight: 1 }}>0.4s TTI</div>
-                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', marginTop: '0.5rem', letterSpacing: '0.1em' }}>GLOBAL PERFORMANCE</div>
+            <div className="tilted-fan-row">
+              {/* Card 1: DVF Plumbing */}
+              <a
+                href={projects[0].liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="fanned-card fanned-card-1"
+                title={`${projects[0].title} — Live Site`}
+              >
+                <div className="fanned-card-inner" style={{ background: '#E4F67B' }}>
+                  <div className="fanned-img-box">
+                    <img src={projects[0].image} alt={projects[0].title} className="fanned-img" />
+                  </div>
+                  <div className="fanned-badge">{projects[0].pill}</div>
+                </div>
+              </a>
+
+              {/* Card 2: Lowtide Gas */}
+              <a
+                href={projects[1].liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="fanned-card fanned-card-2"
+                title={`${projects[1].title} — Live Site`}
+              >
+                <div className="fanned-card-inner" style={{ background: '#38BDF8' }}>
+                  <div className="fanned-img-box">
+                    <img src={projects[1].image} alt={projects[1].title} className="fanned-img" />
+                  </div>
+                  <div className="fanned-badge">{projects[1].pill}</div>
+                </div>
+              </a>
+
+              {/* Card 3: Sheet Hot Roofing */}
+              <a
+                href={projects[2].liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="fanned-card fanned-card-3"
+                title={`${projects[2].title} — Live Site`}
+              >
+                <div className="fanned-card-inner" style={{ background: '#FB923C' }}>
+                  <div className="fanned-img-box">
+                    <img src={projects[2].image} alt={projects[2].title} className="fanned-img" />
+                  </div>
+                  <div className="fanned-badge">{projects[2].pill}</div>
+                </div>
+              </a>
+
+              {/* Card 4: Signature Spencer Gabor Styled Statement Card */}
+              <div className="fanned-card fanned-card-4">
+                <div className="fanned-card-inner fanned-stat-card">
+                  <div className="stat-card-badge">STANDARD</div>
+                  <div className="stat-card-number">0.4s</div>
+                  <div className="stat-card-label">AVERAGE TTI</div>
+                  <div className="stat-card-sub">ZERO TEMPLATE BLOAT</div>
                 </div>
               </div>
             </div>
@@ -148,20 +196,20 @@ export default function App() {
 
           <h2 className="hero-ghost-title">WEB STUDIO & DIGITAL EXPERIENCES</h2>
 
-          {/* Clients & Capabilities Ticker */}
+          {/* Capabilities & Ticker */}
           <div className="clients-section">
             <div className="clients-title">CAPABILITIES & STANDARDS INCLUDE</div>
             <div className="clients-list">
               <span>REACT 19</span>
-              <span>•</span>
+              <span className="dot-sep">•</span>
               <span>VITE & NEXT.JS</span>
-              <span>•</span>
+              <span className="dot-sep">•</span>
               <span>&lt;500MS LOAD TIME</span>
-              <span>•</span>
+              <span className="dot-sep">•</span>
               <span>LOCAL SEO DOMINANCE</span>
-              <span>•</span>
+              <span className="dot-sep">•</span>
               <span>AUSTRALIA & GLOBAL TRADES</span>
-              <span>•</span>
+              <span className="dot-sep">•</span>
               <span>ZERO TEMPLATE BLOAT</span>
             </div>
           </div>
@@ -225,7 +273,7 @@ export default function App() {
         <div className="container">
           <div className="section-header-sg" style={{ marginBottom: '2.5rem' }}>
             <h2>WHY GLOBAL CLIENTS CHOOSE US</h2>
-            <p>Built from the ground up for offshore reliability and top-tier execution</p>
+            <p>Engineered for high-performing overseas execution and dependable communication</p>
           </div>
 
           <div className="advantage-grid">
@@ -240,12 +288,12 @@ export default function App() {
         </div>
       </section>
 
-      {/* More Work / Prototype Vault */}
+      {/* More Work / Specs */}
       <section className="more-work-section">
         <div className="container">
           <div className="section-header-sg">
             <h2>MORE WORK & SPECS</h2>
-            <p>Take a scroll, inspect the engineering benchmarks</p>
+            <p>Inspect the engineering benchmarks & live deployments</p>
           </div>
 
           <div className="more-work-grid">

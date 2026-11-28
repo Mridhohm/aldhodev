@@ -11,20 +11,20 @@
   /* Light Theme (Default - Spencer Gabor Signature Style) */
   --bg: #FFFFFF;
   --bg-secondary: #F3F3F5;
-  --bg-subtle: #FAFAFA;
+  --bg-subtle: #FAFAFB;
   --bg-card: #FFFFFF;
-  --bg-contact: #D9D9DD;
+  --bg-contact: #D8D8DC;
   
   --text-main: #141416;
-  --text-muted: #6B6B76;
-  --text-faded: #9E9EA7;
-  --text-hero-ghost: #D5D5DA;
+  --text-muted: #62626E;
+  --text-faded: #9494A0;
+  --text-hero-ghost: #DEDEE3;
   --text-contact-ghost: #FFFFFF;
   
   --border: #E8E8EC;
   --border-card: rgba(0, 0, 0, 0.08);
   
-  --pill-bg: #E7E7EA;
+  --pill-bg: #EAEAEF;
   --pill-text: #18181B;
   
   --btn-primary-bg: #141416;
@@ -32,12 +32,9 @@
   --btn-outline-border: #141416;
   --btn-outline-text: #141416;
   
-  --accent: #FF5A36;
-  --accent-blue: #0066FF;
-  
-  --card-radius: 28px;
-  --card-shadow: 0 12px 36px rgba(0, 0, 0, 0.07), 0 3px 10px rgba(0, 0, 0, 0.04);
-  --card-shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.16), 0 8px 24px rgba(0, 0, 0, 0.08);
+  --card-radius: 26px;
+  --card-shadow: 0 16px 40px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+  --card-shadow-hover: 0 28px 64px rgba(0, 0, 0, 0.18), 0 10px 28px rgba(0, 0, 0, 0.08);
 
   --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -47,13 +44,13 @@
   --bg-secondary: #141418;
   --bg-subtle: #111114;
   --bg-card: #181820;
-  --bg-contact: #1E1E26;
+  --bg-contact: #1B1B22;
   
   --text-main: #FFFFFF;
   --text-muted: #A0A0AB;
   --text-faded: #6A6A78;
   --text-hero-ghost: #23232C;
-  --text-contact-ghost: #2B2B36;
+  --text-contact-ghost: #272733;
   
   --border: #24242E;
   --border-card: rgba(255, 255, 255, 0.08);
@@ -66,8 +63,8 @@
   --btn-outline-border: rgba(255, 255, 255, 0.4);
   --btn-outline-text: #FFFFFF;
   
-  --card-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-  --card-shadow-hover: 0 26px 70px rgba(0, 0, 0, 0.7);
+  --card-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --card-shadow-hover: 0 30px 80px rgba(0, 0, 0, 0.75);
 }
 
 *, *::before, *::after {
@@ -90,6 +87,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
+  position: relative;
 }
 
 a {
@@ -105,11 +103,101 @@ button {
   font-family: inherit;
 }
 
+.site-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
 .container {
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 2rem;
+}
+
+/* ========================================================
+   Ambient Live Animated Background Layer
+   ======================================================== */
+.ambient-bg-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-dot-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.055) 1.2px, transparent 1.2px);
+  background-size: 32px 32px;
+  opacity: 0.9;
+}
+
+[data-theme="dark"] .ambient-dot-grid {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1.2px, transparent 1.2px);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+  will-change: transform;
+}
+
+[data-theme="dark"] .ambient-orb {
+  mix-blend-mode: screen;
+  opacity: 0.22;
+}
+
+.ambient-orb-1 {
+  width: 580px;
+  height: 580px;
+  background: radial-gradient(circle, #FFA585, #FF5A36);
+  top: -15%;
+  left: 5%;
+  animation: floatOrb1 24s infinite alternate ease-in-out;
+}
+
+.ambient-orb-2 {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, #38BDF8, #6366F1);
+  top: 35%;
+  right: -8%;
+  animation: floatOrb2 28s infinite alternate ease-in-out;
+}
+
+.ambient-orb-3 {
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, #A3E635, #34D399);
+  bottom: -15%;
+  left: 25%;
+  animation: floatOrb3 22s infinite alternate ease-in-out;
+}
+
+@keyframes floatOrb1 {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate(80px, 60px) scale(1.12) rotate(60deg); }
+  100% { transform: translate(-50px, 90px) scale(0.94) rotate(120deg); }
+}
+
+@keyframes floatOrb2 {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate(-70px, 50px) scale(1.08) rotate(-45deg); }
+  100% { transform: translate(-30px, -80px) scale(0.9) rotate(-90deg); }
+}
+
+@keyframes floatOrb3 {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate(70px, -50px) scale(1.15) rotate(45deg); }
+  100% { transform: translate(-60px, 40px) scale(0.95) rotate(90deg); }
 }
 
 /* ========================================================
@@ -126,7 +214,7 @@ button {
   background: var(--bg-card);
   border: 1px solid var(--border);
   box-shadow: var(--card-shadow);
-  padding: 0.45rem 0.9rem;
+  padding: 0.45rem 0.95rem;
   border-radius: 100px;
   font-size: 0.75rem;
   font-family: var(--font-heading);
@@ -179,30 +267,30 @@ button {
 }
 
 /* ========================================================
-   Top Navigation & Meta Bar
+   Top Navigation & Meta Bar (Clean Worldwide Header)
    ======================================================== */
 .top-meta-bar {
   text-align: center;
-  padding-top: 2.5rem;
-  padding-bottom: 1rem;
+  padding-top: 2.75rem;
+  padding-bottom: 0.75rem;
 }
 
 .meta-location {
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .meta-email-link {
   display: inline-block;
-  margin-top: 0.25rem;
+  margin-top: 0.35rem;
   font-family: var(--font-heading);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-faded);
 }
@@ -215,122 +303,212 @@ button {
    Hero Section: Big Bold Spencer Gabor Typography
    ======================================================== */
 .hero-wrapper {
-  padding: 1.5rem 0 5rem 0;
+  padding: 1.5rem 0 6rem 0;
   text-align: center;
   position: relative;
 }
 
 .hero-main-title {
   font-family: var(--font-display);
-  font-size: clamp(4.5rem, 15vw, 12.5rem);
-  line-height: 0.88;
+  font-size: clamp(4.5rem, 15vw, 12rem);
+  line-height: 0.85;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--text-main);
   user-select: none;
+  margin-bottom: 1rem;
 }
 
 /* ========================================================
-   The Tilted Card Stack (Centerpiece Showcase)
+   Spencer Gabor Balanced Card Fan Showcase
    ======================================================== */
 .tilted-stack-container {
-  margin: -1.75rem auto;
+  margin: 1.5rem auto 1.5rem auto;
   position: relative;
   z-index: 10;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 3rem 1rem;
-  max-width: 960px;
+  padding: 1rem 0;
+  max-width: 1080px;
 }
 
-.tilted-stack {
+.tilted-fan-row {
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
   width: 100%;
-  min-height: 290px;
 }
 
-.tilted-card {
-  width: 260px;
-  height: 260px;
+.fanned-card {
+  width: 250px;
+  height: 275px;
+  margin: 0 -1.25rem;
+  position: relative;
+  cursor: pointer;
+  transform-origin: center center;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, z-index 0.1s;
+}
+
+.fanned-card-inner {
+  width: 100%;
+  height: 100%;
   border-radius: var(--card-radius);
-  background: var(--bg-card);
   box-shadow: var(--card-shadow);
   border: 4px solid var(--bg-card);
   overflow: hidden;
-  position: absolute;
-  cursor: pointer;
-  transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.45s ease, z-index 0.1s;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 0.85rem;
+  background: var(--bg-card);
 }
 
-.tilted-card-1 {
-  transform: translateX(-160px) rotate(-9deg) translateY(10px);
+.fanned-card-1 {
   z-index: 1;
+  animation: floatCard1 8s infinite alternate ease-in-out;
 }
 
-.tilted-card-2 {
-  transform: translateX(-50px) rotate(-3deg) translateY(-8px);
+.fanned-card-2 {
   z-index: 2;
+  animation: floatCard2 9s infinite alternate ease-in-out;
 }
 
-.tilted-card-3 {
-  transform: translateX(60px) rotate(4deg) translateY(4px);
+.fanned-card-3 {
   z-index: 3;
+  animation: floatCard3 7.5s infinite alternate ease-in-out;
 }
 
-.tilted-card-4 {
-  transform: translateX(170px) rotate(11deg) translateY(-6px);
+.fanned-card-4 {
   z-index: 4;
+  animation: floatCard4 8.5s infinite alternate ease-in-out;
 }
 
-.tilted-card:hover {
+@keyframes floatCard1 {
+  0% { transform: translateY(8px) rotate(-7deg); }
+  100% { transform: translateY(-4px) rotate(-5deg); }
+}
+
+@keyframes floatCard2 {
+  0% { transform: translateY(-8px) rotate(-2deg); }
+  100% { transform: translateY(4px) rotate(0deg); }
+}
+
+@keyframes floatCard3 {
+  0% { transform: translateY(6px) rotate(3deg); }
+  100% { transform: translateY(-6px) rotate(5deg); }
+}
+
+@keyframes floatCard4 {
+  0% { transform: translateY(-6px) rotate(8deg); }
+  100% { transform: translateY(6px) rotate(10deg); }
+}
+
+.fanned-card:hover {
   transform: translateY(-26px) scale(1.12) rotate(0deg) !important;
-  z-index: 15 !important;
+  z-index: 30 !important;
+  animation-play-state: paused !important;
+}
+
+.fanned-card:hover .fanned-card-inner {
   box-shadow: var(--card-shadow-hover);
 }
 
-.tilted-card-img {
+.fanned-img-box {
+  width: 100%;
+  flex: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.fanned-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   display: block;
 }
 
-.tilted-card-badge {
-  position: absolute;
-  bottom: 0.9rem;
-  left: 0.9rem;
-  right: 0.9rem;
-  background: rgba(18, 18, 22, 0.85);
-  backdrop-filter: blur(8px);
+.fanned-badge {
+  margin-top: 0.65rem;
+  background: rgba(18, 18, 22, 0.9);
   color: #FFFFFF;
   padding: 0.4rem 0.75rem;
   border-radius: 100px;
   font-family: var(--font-heading);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 700;
   text-align: center;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Stat card (Spencer Gabor 4th card style) */
+.fanned-stat-card {
+  background: #FFE8E4 !important;
+  color: #141416;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem 1rem !important;
+}
+
+[data-theme="dark"] .fanned-stat-card {
+  background: #2E2422 !important;
+  color: #FFFFFF;
+}
+
+.stat-card-badge {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.stat-card-number {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  line-height: 0.95;
+  margin: 0.4rem 0;
+}
+
+.stat-card-label {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.stat-card-sub {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  letter-spacing: 0.08em;
 }
 
 /* Sub-Headline (Ghost Text) */
 .hero-ghost-title {
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 10.5vw, 9rem);
-  line-height: 0.9;
+  font-size: clamp(2.8rem, 9.5vw, 8.5rem);
+  line-height: 0.92;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--text-hero-ghost);
   user-select: none;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
 }
 
 /* Clients & Capabilities Ticker */
 .clients-section {
-  margin-top: 3.5rem;
+  margin-top: 4rem;
   text-align: center;
 }
 
@@ -341,7 +519,7 @@ button {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 1rem;
+  margin-bottom: 1.1rem;
 }
 
 .clients-list {
@@ -354,9 +532,14 @@ button {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.5rem;
-  max-width: 860px;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 920px;
   margin: 0 auto;
+}
+
+.dot-sep {
+  opacity: 0.4;
 }
 
 /* ========================================================
@@ -394,7 +577,7 @@ button {
 .featured-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2.25rem;
+  gap: 2.5rem;
 }
 
 .featured-card {
@@ -435,7 +618,7 @@ button {
 
 /* Pill badge under card (Spencer Gabor ShakeShack style) */
 .featured-pill {
-  margin-top: 1.25rem;
+  margin-top: 1.35rem;
   display: inline-block;
   padding: 0.45rem 1.4rem;
   background: var(--pill-bg);
@@ -476,15 +659,15 @@ button {
 }
 
 .featured-live-btn:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: #FF5A36;
+  border-color: #FF5A36;
 }
 
 /* ========================================================
    International Advantage (Why Global Clients Choose Us)
    ======================================================== */
 .international-section {
-  padding: 5rem 0;
+  padding: 6rem 0;
   background: var(--bg-subtle);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
@@ -499,7 +682,7 @@ button {
 .advantage-card {
   background: var(--bg-card);
   padding: 2.25rem;
-  border-radius: 20px;
+  border-radius: 22px;
   border: 1px solid var(--border);
   box-shadow: 0 4px 20px rgba(0,0,0,0.03);
   transition: var(--transition);
@@ -603,7 +786,7 @@ button {
    ======================================================== */
 .contact-section-sg {
   background: var(--bg-contact);
-  padding: 6rem 0 4rem 0;
+  padding: 6.5rem 0 4.5rem 0;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -719,7 +902,15 @@ button {
 /* ========================================================
    Responsive Media Queries
    ======================================================== */
-@media (max-width: 992px) {
+@media (max-width: 1080px) {
+  .fanned-card {
+    width: 210px;
+    height: 240px;
+    margin: 0 -0.85rem;
+  }
+}
+
+@media (max-width: 900px) {
   .featured-grid {
     grid-template-columns: 1fr;
     max-width: 480px;
@@ -728,24 +919,13 @@ button {
   .advantage-grid {
     grid-template-columns: 1fr;
   }
-  .tilted-stack-container {
-    padding: 2rem 0;
+  .fanned-card {
+    width: 180px;
+    height: 210px;
+    margin: 0 -0.75rem;
   }
-  .tilted-card {
-    width: 200px;
-    height: 200px;
-  }
-  .tilted-card-1 {
-    transform: translateX(-110px) rotate(-8deg);
-  }
-  .tilted-card-2 {
-    transform: translateX(-35px) rotate(-2deg);
-  }
-  .tilted-card-3 {
-    transform: translateX(45px) rotate(3deg);
-  }
-  .tilted-card-4 {
-    transform: translateX(120px) rotate(9deg);
+  .stat-card-number {
+    font-size: 2.75rem;
   }
 }
 
@@ -753,24 +933,17 @@ button {
   .container {
     padding: 0 1.25rem;
   }
-  .tilted-stack-container {
-    min-height: 230px;
+  .tilted-fan-row {
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem 0;
   }
-  .tilted-card {
-    width: 150px;
-    height: 150px;
-  }
-  .tilted-card-1 {
-    transform: translateX(-70px) rotate(-8deg);
-  }
-  .tilted-card-2 {
-    transform: translateX(-20px) rotate(-2deg);
-  }
-  .tilted-card-3 {
-    transform: translateX(30px) rotate(4deg);
-  }
-  .tilted-card-4 {
-    transform: translateX(80px) rotate(10deg);
+  .fanned-card {
+    width: calc(50% - 0.75rem);
+    height: 200px;
+    margin: 0;
+    transform: none !important;
+    animation: none !important;
   }
   .floating-avatar {
     top: 1rem;
