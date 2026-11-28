@@ -126,7 +126,7 @@ button {
   height: 3.5px;
   background: var(--text-main);
   transform-origin: left center;
-  z-index: 999;
+  z-index: 1000;
   transition: transform 0.08s ease-out;
   pointer-events: none;
 }
@@ -244,48 +244,132 @@ button {
 }
 
 /* ========================================================
-   Floating Widgets (Corner Icons)
+   High-Impact Dazzling Sticky Navigation Bar
    ======================================================== */
-.floating-avatar {
-  position: fixed;
-  top: 1.5rem;
-  right: 1.75rem;
+.sticky-navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  box-shadow: var(--card-shadow);
-  padding: 0.45rem 0.95rem;
-  border-radius: 100px;
-  font-size: 0.75rem;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.85rem 0;
   transition: var(--transition);
 }
 
-.floating-avatar:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--card-shadow-hover);
+[data-theme="dark"] .sticky-navbar {
+  background: rgba(12, 12, 14, 0.82);
 }
 
-.status-dot {
-  width: 8px;
-  height: 8px;
+.navbar-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.03em;
+}
+
+.brand-dot {
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: #10B981;
   box-shadow: 0 0 10px #10B981;
   animation: pulseDot 2s infinite ease-in-out;
 }
 
-@keyframes pulseDot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.85); }
+.brand-name {
+  color: var(--text-main);
 }
 
+/* Live World Clocks */
+.world-clocks-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: var(--bg-secondary);
+  padding: 0.35rem 0.95rem;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.clock-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.clock-city {
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.clock-time {
+  color: var(--text-main);
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.clock-divider {
+  color: var(--text-faded);
+  opacity: 0.4;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-text-link {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.nav-text-link:hover {
+  color: var(--text-main);
+}
+
+.nav-cta-btn {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  padding: 0.5rem 1.2rem;
+  border-radius: 100px;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+.nav-cta-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+}
+
+/* Floating theme button */
 .floating-theme-toggle {
   position: fixed;
   bottom: 2rem;
@@ -310,12 +394,16 @@ button {
 }
 
 /* ========================================================
-   Top Navigation & Meta Bar (Clean Worldwide Header)
+   Top Meta Bar (Clean Worldwide Header)
    ======================================================== */
 .top-meta-bar {
   text-align: center;
-  padding-top: 2.75rem;
-  padding-bottom: 0.75rem;
+  padding-top: 2.25rem;
+  padding-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .meta-location {
@@ -327,19 +415,34 @@ button {
   color: var(--text-muted);
 }
 
-.meta-email-link {
-  display: inline-block;
-  margin-top: 0.35rem;
+.meta-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: 0.28rem 0.85rem;
+  border-radius: 100px;
   font-family: var(--font-heading);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-faded);
+  color: var(--text-main);
 }
 
-.meta-email-link:hover {
-  color: var(--text-main);
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 8px #10B981;
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
 }
 
 /* ========================================================
@@ -778,13 +881,151 @@ button {
 }
 
 /* ========================================================
-   International Advantage (Why Global Clients Choose Us)
+   Interactive Proof of Performance Benchmark Section
    ======================================================== */
-.international-section {
+.proof-section {
   padding: 6rem 0;
   background: var(--bg-subtle);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+}
+
+.lighthouse-score-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  max-width: 980px;
+  margin: 0 auto 3rem auto;
+}
+
+.score-badge {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.75rem 1rem;
+  text-align: center;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+  transition: var(--transition);
+}
+
+.score-badge:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow);
+  border-color: #10B981;
+}
+
+.score-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3.5px solid #10B981;
+  background: rgba(16, 185, 129, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.85rem auto;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #10B981;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.2);
+}
+
+.score-title {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+/* Side-by-Side Comparison Card */
+.comparison-card {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 2.5rem;
+  box-shadow: var(--card-shadow);
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.comparison-side {
+  padding: 1rem;
+}
+
+.comparison-header {
+  margin-bottom: 1.25rem;
+}
+
+.comparison-tag {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.comparison-tag-accent {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10B981;
+}
+
+.comparison-header h4 {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.comparison-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.comparison-list li {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.comparison-aldhodev .comparison-list li {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.comparison-divider {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+/* ========================================================
+   International Advantage (Why Global Clients Choose Us)
+   ======================================================== */
+.international-section {
+  padding: 6rem 0;
+  background: var(--bg);
 }
 
 .advantage-grid {
@@ -843,6 +1084,8 @@ button {
    ======================================================== */
 .more-work-section {
   padding: 7rem 0;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border);
 }
 
 .more-work-grid {
@@ -957,6 +1200,89 @@ button {
   color: var(--pill-text);
   padding: 0.25rem 0.65rem;
   border-radius: 100px;
+}
+
+/* ========================================================
+   Interactive Scope / Project Estimator in Contact
+   ======================================================== */
+.scope-builder-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 2.25rem;
+  max-width: 860px;
+  margin: 0 auto 3rem auto;
+  text-align: left;
+  box-shadow: var(--card-shadow);
+}
+
+.scope-header {
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+.scope-tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  background: var(--bg-secondary);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.scope-header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.scope-group {
+  margin-bottom: 1.5rem;
+}
+
+.scope-label {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.scope-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.scope-pill-btn {
+  padding: 0.6rem 1.1rem;
+  border-radius: 100px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.scope-pill-btn:hover {
+  border-color: var(--text-main);
+  transform: translateY(-2px);
+}
+
+.scope-pill-btn.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-bg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
 }
 
 /* ========================================================
@@ -1104,13 +1430,16 @@ button {
 }
 
 /* ========================================================
-   Responsive Media Queries
+   Responsive Media Queries (Flawless on Mobile & Desktop)
    ======================================================== */
 @media (max-width: 1080px) {
   .fanned-card {
     width: 210px;
     height: 240px;
     margin: 0 -0.85rem;
+  }
+  .world-clocks-bar {
+    display: none; /* Collapses on tablet to keep header clean */
   }
 }
 
@@ -1127,6 +1456,17 @@ button {
   .advantage-grid {
     grid-template-columns: 1fr;
   }
+  .lighthouse-score-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .comparison-card {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.75rem;
+  }
+  .comparison-divider {
+    margin: 0 auto;
+  }
   .fanned-card {
     width: 180px;
     height: 210px;
@@ -1141,6 +1481,9 @@ button {
   .container {
     padding: 0 1.25rem;
   }
+  .navbar-container {
+    padding: 0 1.25rem;
+  }
   .tilted-fan-row {
     flex-wrap: wrap;
     gap: 1rem;
@@ -1153,11 +1496,6 @@ button {
     transform: none !important;
     animation: none !important;
   }
-  .floating-avatar {
-    top: 1rem;
-    right: 1rem;
-    font-size: 0.65rem;
-  }
   .contact-email-btn-box {
     flex-direction: column;
     padding: 1.2rem;
@@ -1165,5 +1503,12 @@ button {
   .contact-social-links {
     flex-direction: column;
     gap: 0.75rem;
+  }
+  .scope-builder-box {
+    padding: 1.5rem 1.2rem;
+  }
+  .scope-pill-btn {
+    width: 100%;
+    text-align: center;
   }
 }
