@@ -164,18 +164,6 @@ export default function App() {
     }
   ];
 
-  const marqueeItems = [
-    "WORLDWIDE CLIENTS",
-    "0.4s AVERAGE TTI",
-    "100% LIGHTHOUSE SCORE",
-    "REACT 19 ARCHITECTURE",
-    "ZERO TEMPLATE BLOAT",
-    "HIGH-CONVERSION DESIGN",
-    "AUSTRALIA & SINGAPORE CLIENTS",
-    "EDGE CDN SPEED",
-    "LOCAL SEARCH DOMINANCE"
-  ];
-
   // Dynamic Mailto for client inquiry
   const inquiryMailto = `mailto:${email}?subject=${encodeURIComponent(`Project Inquiry: ${selectedService}`)}&body=${encodeURIComponent(`Hi Aldho,\n\nI am interested in collaborating on a project.\n\n- Scope: ${selectedService}\n- Estimated Timeline: ${selectedTimeline}\n\nLooking forward to hearing from you!\n`)}`;
 
@@ -273,9 +261,8 @@ export default function App() {
       {/* Top Meta Bar: Clean Worldwide Header */}
       <div className="top-meta-bar">
         <div className="meta-location">WORLDWIDE STUDIO</div>
-        <div className="meta-status-pill">
-          <span className="status-dot"></span>
-          <span>AVAILABLE FOR SELECT Q1/Q2 COMMISSIONS</span>
+        <div>
+          <a href={`mailto:${email}`} className="meta-email-link">{email}</a>
         </div>
       </div>
 
@@ -335,38 +322,33 @@ export default function App() {
                 </div>
               </a>
 
-              {/* Card 4: Spencer Gabor Styled Statement Card */}
+              {/* Card 4: Spencer Gabor Styled Studio Statement Card */}
               <div className="fanned-card fanned-card-4">
                 <div className="fanned-card-inner fanned-stat-card">
-                  <div className="stat-card-badge">BENCHMARK</div>
-                  <div className="stat-card-number">0.4s</div>
-                  <div className="stat-card-label">AVERAGE TTI</div>
-                  <div className="stat-card-sub">ZERO TEMPLATE BLOAT</div>
+                  <div className="statement-card-label">THE STUDIO</div>
+                  <div className="statement-card-quote">Bespoke websites that perform & convert.</div>
+                  <div className="statement-card-sub">EST. 2026 • WORLDWIDE</div>
                 </div>
               </div>
             </div>
           </div>
 
           <h2 className="hero-ghost-title">WEB STUDIO & DIGITAL EXPERIENCES</h2>
-        </div>
-      </section>
 
-      {/* Interactive Infinite Running Marquee Ribbon */}
-      <section className="marquee-ribbon-wrapper" aria-label="Capabilities ticker">
-        <div className="marquee-track">
-          <div className="marquee-content">
-            {marqueeItems.map((item, idx) => (
-              <span key={`a-${idx}`} className="marquee-item">
-                {item} <span className="marquee-star">✦</span>
-              </span>
-            ))}
-          </div>
-          <div className="marquee-content" aria-hidden="true">
-            {marqueeItems.map((item, idx) => (
-              <span key={`b-${idx}`} className="marquee-item">
-                {item} <span className="marquee-star">✦</span>
-              </span>
-            ))}
+          {/* Spencer Gabor Authentic Clients Include Section */}
+          <div className="clients-section">
+            <div className="clients-title">CLIENTS INCLUDE</div>
+            <div className="clients-list">
+              <span>DIL'S CAFE</span>
+              <span className="dot-sep">•</span>
+              <span>INDOBOLEH SINGAPORE</span>
+              <span className="dot-sep">•</span>
+              <span>DVF PLUMBING WA</span>
+              <span className="dot-sep">•</span>
+              <span>LOWTIDE GAS</span>
+              <span className="dot-sep">•</span>
+              <span>SHEET HOT ROOFING</span>
+            </div>
           </div>
         </div>
       </section>

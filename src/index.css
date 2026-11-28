@@ -285,12 +285,11 @@ button {
 }
 
 .brand-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: #10B981;
-  box-shadow: 0 0 10px #10B981;
-  animation: pulseDot 2s infinite ease-in-out;
+  background: var(--text-main);
+  display: inline-block;
 }
 
 .brand-name {
@@ -415,34 +414,19 @@ button {
   color: var(--text-muted);
 }
 
-.meta-status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  padding: 0.28rem 0.85rem;
-  border-radius: 100px;
+.meta-email-link {
   font-family: var(--font-heading);
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--text-main);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
 }
 
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #10B981;
-  box-shadow: 0 0 8px #10B981;
-  animation: pulseDot 2s infinite ease-in-out;
-}
-
-@keyframes pulseDot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.85); }
+.meta-email-link:hover {
+  opacity: 0.6;
+  text-decoration: underline;
 }
 
 /* ========================================================
@@ -603,49 +587,60 @@ button {
   text-transform: uppercase;
 }
 
-/* Stat card (Spencer Gabor 4th card style) */
+/* Studio Statement Card (Spencer Gabor 4th card style) */
 .fanned-stat-card {
-  background: var(--bg-secondary) !important;
-  color: var(--text-main);
+  background: #FFE8E5 !important;
+  color: #141416;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 1.5rem 1rem !important;
+  padding: 1.75rem 1.25rem !important;
 }
 
-.stat-card-badge {
+[data-theme="dark"] .fanned-stat-card {
+  background: #2D2221 !important;
+  color: #FFFFFF;
+}
+
+.statement-card-label {
   font-family: var(--font-heading);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.18em;
-  color: var(--text-muted);
+  color: #7A6966;
   text-transform: uppercase;
 }
 
-.stat-card-number {
-  font-family: var(--font-display);
-  font-size: 3.5rem;
-  line-height: 0.95;
-  margin: 0.4rem 0;
-  letter-spacing: -0.02em;
+[data-theme="dark"] .statement-card-label {
+  color: #A99B98;
 }
 
-.stat-card-label {
+.statement-card-quote {
   font-family: var(--font-heading);
-  font-size: 0.75rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  line-height: 1.35;
+  margin: 0.75rem 0;
+  color: #141416;
 }
 
-.stat-card-sub {
+[data-theme="dark"] .statement-card-quote {
+  color: #FFFFFF;
+}
+
+.statement-card-sub {
   font-family: var(--font-heading);
   font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-top: 0.5rem;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #7A6966;
+  text-transform: uppercase;
+}
+
+[data-theme="dark"] .statement-card-sub {
+  color: #A99B98;
 }
 
 /* Sub-Headline (Ghost Text) */
@@ -661,61 +656,50 @@ button {
 }
 
 /* ========================================================
-   Infinite Running Marquee Ribbon
+   Clients Include Section (Authentic Spencer Gabor Style)
    ======================================================== */
-.marquee-ribbon-wrapper {
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  overflow: hidden;
-  background: var(--text-main);
-  color: var(--bg);
-  padding: 0.9rem 0;
-  user-select: none;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+.clients-section {
   margin-top: 3.5rem;
   margin-bottom: 5rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-}
-
-.marquee-track {
+  text-align: center;
   display: flex;
-  width: max-content;
-  animation: marqueeLoop 30s linear infinite;
-  will-change: transform;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
-}
-
-@keyframes marqueeLoop {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.marquee-content {
-  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 2rem;
-  padding-right: 2rem;
-  white-space: nowrap;
+  gap: 0.9rem;
 }
 
-.marquee-item {
+.clients-title {
   font-family: var(--font-heading);
-  font-size: 0.88rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 1.5rem;
+  color: var(--text-muted);
 }
 
-.marquee-star {
-  font-size: 0.75rem;
-  opacity: 0.5;
+.clients-list {
+  font-family: var(--font-heading);
+  font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  max-width: 900px;
+  line-height: 1.6;
+}
+
+.clients-list span {
+  display: inline-block;
+}
+
+.dot-sep {
+  opacity: 0.35;
+  font-size: 0.8em;
 }
 
 /* ========================================================
