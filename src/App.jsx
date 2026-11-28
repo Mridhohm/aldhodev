@@ -6,10 +6,6 @@ export default function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mousePos, setMousePos] = useState({ x: -400, y: -400 });
 
-  // Interactive Project Inquiry state
-  const [selectedService, setSelectedService] = useState('Custom Web Application');
-  const [selectedTimeline, setSelectedTimeline] = useState('2-3 Weeks');
-
   // Live World Clocks (Singapore, Sydney, London, New York)
   const [clocks, setClocks] = useState({
     sg: '--:--',
@@ -85,52 +81,52 @@ export default function App() {
     {
       id: "featured-1",
       title: "Dil's Cafe",
-      location: "Handcrafted Bakes & Artisan Coffee",
+      location: "Artisan Bakery & Cafe",
       pill: "DIL'S CAFE",
-      tags: ["Artisan F&B", "Interactive Menu", "Tailwind CSS", "High Conversion"],
-      description: "Modern dining and cafe portal designed for handcrafted bakes and artisan coffee. Features curated interactive menus, warm aesthetic storytelling, and frictionless table bookings.",
+      tags: ["Web Design", "Digital Menu", "Responsive UI"],
+      description: "A warm, welcoming website and interactive digital menu crafted for an artisan bakery cafe. Built with rich visual storytelling, thoughtful typography, and a seamless mobile browsing experience.",
       image: "/dilscafe.jpg",
       liveUrl: "https://dilscafe.pages.dev/",
-      metrics: "<450ms Load Speed • Mobile Ordering Flow"
+      highlight: "Curated Artisan Menu • Table Inquiries"
     },
     {
       id: "featured-2",
       title: "Indonesia Bolehh!!",
-      location: "Lucky Plaza, Orchard Road · Singapore",
+      location: "Lucky Plaza · Orchard Road, Singapore",
       pill: "INDOBOLEH",
-      tags: ["F&B Collective", "Singapore", "Street Food", "High Traffic"],
-      description: "Singapore's premier Indonesian street food collective portal. Showcases 5 iconic heritage stalls under one roof with prominent order delivery integrations and store locator.",
+      tags: ["F&B Collective", "Singapore", "Brand Portal"],
+      description: "The digital home for Singapore's iconic Indonesian food hall at Lucky Plaza. Bringing 5 heritage culinary stalls together with clear takeaway and delivery access in one vibrant hub.",
       image: "/indoboleh.jpg",
       liveUrl: "https://indobolehhh.pages.dev/",
-      metrics: "5 Iconic Stalls • Instant Delivery Dispatch"
+      highlight: "5 Heritage Stalls • Direct Delivery Links"
     }
   ];
 
-  // 2. More Work / Prototype Vault (International Trade & Service Platforms)
+  // 2. More Work (Commercial Trade & Service Websites)
   const moreProjects = [
     {
       id: "vault-1",
       title: "DVF Plumbing & Gas",
-      location: "Ellenbrook, Western Australia",
+      location: "Western Australia",
       browserUrl: "dvfplumbing.pages.dev",
       pill: "DVF PLUMBING",
-      tags: ["React 19", "Vite", "Local SEO", "High Conversion"],
-      description: "Western Australia's premier licensed plumbing & gas platform. Engineered for maximum quote conversions and local search dominance.",
+      tags: ["Web Development", "Trade Services", "Responsive"],
+      description: "A clean, dependable commercial website built for licensed trade contractors in Ellenbrook, focused on clear service listings and instant mobile inquiries.",
       image: "/dvf.jpg",
       liveUrl: "https://dvfplumbing.pages.dev/",
-      metrics: "100% Lighthouse Score • Instant Quote Flow"
+      highlight: "Licensed Plumber & Gas • Ellenbrook WA"
     },
     {
       id: "vault-2",
-      title: "Lowtide Plumbing & Gasfitting",
-      location: "Geelong & Armstrong Creek, Victoria",
+      title: "Lowtide Gas & Plumbing",
+      location: "Geelong & Surf Coast, Victoria",
       browserUrl: "lowtide-plumbing.pages.dev",
       pill: "LOWTIDE GAS",
-      tags: ["React", "Vanilla CSS", "Mobile First", "0.4s TTI"],
-      description: "Sleek service portal for Geelong & Armstrong Creek. Features instant booking components and zero layout shift on mobile devices.",
+      tags: ["Commercial Web", "Local Contractor", "Mobile First"],
+      description: "Contemporary web identity and service booking portal for residential gasfitters across Geelong, designed for fast mobile loading and clear emergency contact.",
       image: "/lowtide.jpg",
       liveUrl: "https://lowtide-plumbing.pages.dev/",
-      metrics: "0.4s TTI • Zero Cumulative Layout Shift"
+      highlight: "Gasfitting & Plumbing • Victoria"
     },
     {
       id: "vault-3",
@@ -138,34 +134,34 @@ export default function App() {
       location: "Melbourne, Australia",
       browserUrl: "sheet-hot-roofing-18n.pages.dev",
       pill: "SHEET HOT ROOFING",
-      tags: ["HTML5", "Modern CSS", "Micro-Interactions", "Lead Capture"],
-      description: "High-impact trade website for Melbourne Colorbond roofing specialists with prominent CTAs and instant quote dispatch.",
+      tags: ["Trade Web", "Project Showcase", "Custom CSS"],
+      description: "Bold digital presence for Melbourne Colorbond roofing specialists, highlighting past residential projects, service specialties, and direct quote requests.",
       image: "/sheethot.jpg",
       liveUrl: "https://sheet-hot-roofing-18n.pages.dev/",
-      metrics: "<400ms First Contentful Paint • Lead Capture"
+      highlight: "Colorbond Roofing • Melbourne"
     }
   ];
 
-  const internationalPerks = [
+  // Studio Approach / Capabilities
+  const studioApproach = [
     {
       num: "01",
-      title: "Async-First & Global Reach",
-      desc: "Streamlined collaboration across US, Australia, Singapore, and European timezones. Crystal-clear Loom video walk-throughs, continuous staging links, and transparent milestones."
+      title: "Design with Character",
+      desc: "Every business has its own unique story. We avoid generic templates to craft bespoke visual layouts, rich typography, and memorable interactive details tailored to your brand."
     },
     {
       num: "02",
-      title: "Sub-500ms Edge Performance",
-      desc: "Zero bloated WordPress themes. We handcraft bespoke React 19 + Vite web apps deployed on global edge CDN nodes for lightning-fast loads worldwide."
+      title: "Fast & Purpose-Built Code",
+      desc: "We write clean, lightweight modern code from scratch. No bloated theme builders or slow plugins—just durable, responsive websites that load effortlessly on any device."
     },
     {
       num: "03",
-      title: "Engineered for Conversion",
-      desc: "Every visual hierarchy, CTA placement, and typography choice is designed to convert visitors into booked client consultations, diners, and high-ticket service quotes."
+      title: "Direct & Clear Collaboration",
+      desc: "You work directly with the designers and developers building your website. Clear milestones, live staging links throughout the process, and dependable communication."
     }
   ];
 
-  // Dynamic Mailto for client inquiry
-  const inquiryMailto = `mailto:${email}?subject=${encodeURIComponent(`Project Inquiry: ${selectedService}`)}&body=${encodeURIComponent(`Hi Aldho,\n\nI am interested in collaborating on a project.\n\n- Scope: ${selectedService}\n- Estimated Timeline: ${selectedTimeline}\n\nLooking forward to hearing from you!\n`)}`;
+  const mailtoLink = `mailto:${email}?subject=${encodeURIComponent("Project Inquiry via aldhodev.tech")}&body=${encodeURIComponent("Hi Aldho,\n\nI'd like to talk about an upcoming project.\n\n- Project type:\n- Target timeline:\n\nLooking forward to hearing from you!\n")}`;
 
   return (
     <div className="site-wrapper">
@@ -194,7 +190,7 @@ export default function App() {
         <div className="ambient-orb ambient-orb-3"></div>
       </div>
 
-      {/* High-Impact Dazzling Sticky Navigation Bar */}
+      {/* High-Impact Sticky Navigation Bar */}
       <header className="sticky-navbar">
         <div className="navbar-container">
           <a href="#" className="navbar-brand">
@@ -227,6 +223,7 @@ export default function App() {
 
           <div className="navbar-actions">
             <a href="#work" className="nav-text-link">Work</a>
+            <a href="#approach" className="nav-text-link">Approach</a>
             <a href="#contact" className="nav-cta-btn">Let's Talk</a>
           </div>
         </div>
@@ -326,7 +323,7 @@ export default function App() {
               <div className="fanned-card fanned-card-4">
                 <div className="fanned-card-inner fanned-stat-card">
                   <div className="statement-card-label">THE STUDIO</div>
-                  <div className="statement-card-quote">Bespoke websites that perform & convert.</div>
+                  <div className="statement-card-quote">Thoughtful design. Clean code. No fluff.</div>
                   <div className="statement-card-sub">EST. 2026 • WORLDWIDE</div>
                 </div>
               </div>
@@ -337,7 +334,7 @@ export default function App() {
 
           {/* Spencer Gabor Authentic Clients Include Section */}
           <div className="clients-section">
-            <div className="clients-title">CLIENTS INCLUDE</div>
+            <div className="clients-title">CLIENTS & COLLABORATIONS</div>
             <div className="clients-list">
               <span>DIL'S CAFE</span>
               <span className="dot-sep">•</span>
@@ -358,7 +355,7 @@ export default function App() {
         <div className="container">
           <div className="section-header-sg">
             <h2>FEATURED WORK</h2>
-            <p>Flagship digital platforms crafted for modern culinary & collective brands</p>
+            <p>Recent websites designed and built for independent brands and venues</p>
           </div>
 
           <div className="featured-grid-2">
@@ -396,7 +393,7 @@ export default function App() {
                   rel="noopener noreferrer" 
                   className="featured-live-btn"
                 >
-                  <span>Launch Live Site</span>
+                  <span>Visit Website</span>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
                     <polyline points="7 7 17 7 17 17"></polyline>
@@ -408,34 +405,32 @@ export default function App() {
         </div>
       </section>
 
-
-
-      {/* Why International Clients Choose aldhodev */}
-      <section className="international-section">
+      {/* Studio Approach Section */}
+      <section id="approach" className="international-section">
         <div className="container">
           <div className="section-header-sg" style={{ marginBottom: '2.5rem' }}>
-            <h2>WHY GLOBAL CLIENTS CHOOSE US</h2>
-            <p>Engineered for high-performing overseas execution and dependable communication</p>
+            <h2>OUR APPROACH</h2>
+            <p>How we design and build websites with craft, intention, and longevity</p>
           </div>
 
           <div className="advantage-grid">
-            {internationalPerks.map((perk, i) => (
+            {studioApproach.map((item, i) => (
               <div key={i} className="advantage-card">
-                <div className="advantage-num">{perk.num}</div>
-                <h3>{perk.title}</h3>
-                <p>{perk.desc}</p>
+                <div className="advantage-num">{item.num}</div>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* More Work / Specs (Polished Browser-Framed Thumbnails) */}
+      {/* More Work / Archive (Polished Browser-Framed Thumbnails) */}
       <section className="more-work-section">
         <div className="container">
           <div className="section-header-sg">
-            <h2>MORE WORK & SPECS</h2>
-            <p>High-conversion commercial & trade web architectures</p>
+            <h2>MORE PROJECTS</h2>
+            <p>Selected commercial websites and client builds</p>
           </div>
 
           <div className="more-work-grid">
@@ -471,8 +466,8 @@ export default function App() {
                   ))}
                 </div>
 
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '1.25rem', flexGrow: 1 }}>
-                  {p.metrics}
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '1.25rem', flexGrow: 1, lineHeight: '1.5' }}>
+                  {p.description}
                 </p>
 
                 <a 
@@ -482,7 +477,7 @@ export default function App() {
                   className="btn-pill btn-pill-outline" 
                   style={{ textAlign: 'center', display: 'block' }}
                 >
-                  View Deployment ➔
+                  Visit Website ↗
                 </a>
               </div>
             ))}
@@ -490,59 +485,31 @@ export default function App() {
         </div>
       </section>
 
-      {/* Giant Spencer Gabor Contact Section with Interactive Scope Builder */}
+      {/* Giant Spencer Gabor Contact Section */}
       <footer id="contact" className="contact-section-sg">
         <div className="container">
           <h2 className="contact-giant-title">CONTACT</h2>
 
-          {/* Interactive Project Inquiry Builder */}
-          <div className="scope-builder-box">
-            <div className="scope-header">
-              <span className="scope-tag">QUICK PROJECT ESTIMATOR</span>
-              <h3>Have a Project in Mind? Select Your Requirements:</h3>
-            </div>
+          {/* Clean Studio Contact Card */}
+          <div className="contact-card-box">
+            <div className="contact-tag">START A PROJECT</div>
+            <h3 className="contact-card-headline">Let's build something remarkable together.</h3>
+            <p className="contact-card-sub">
+              Whether you have an upcoming project, need a complete digital redesign, or simply want to talk through an idea—our inbox is always open.
+            </p>
 
-            {/* Service Selection */}
-            <div className="scope-group">
-              <div className="scope-label">Service Type:</div>
-              <div className="scope-options">
-                {[
-                  "Custom Web Application",
-                  "High-Converting Landing Page",
-                  "Performance & SEO Overhaul",
-                  "Interactive Prototype / MVP"
-                ].map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => setSelectedService(s)}
-                    className={`scope-pill-btn ${selectedService === s ? 'active' : ''}`}
-                  >
-                    {s}
-                  </button>
-                ))}
+            <div className="contact-details-grid">
+              <div className="contact-detail-item">
+                <span className="detail-label">DIRECT EMAIL</span>
+                <span className="detail-value">{email}</span>
               </div>
-            </div>
-
-            {/* Timeline Selection */}
-            <div className="scope-group">
-              <div className="scope-label">Preferred Timeline:</div>
-              <div className="scope-options">
-                {[
-                  "1–2 Weeks (Sprint)",
-                  "2–3 Weeks",
-                  "1 Month+",
-                  "Flexible"
-                ].map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setSelectedTimeline(t)}
-                    className={`scope-pill-btn ${selectedTimeline === t ? 'active' : ''}`}
-                  >
-                    {t}
-                  </button>
-                ))}
+              <div className="contact-detail-item">
+                <span className="detail-label">AVAILABILITY</span>
+                <span className="detail-value">Open for new projects</span>
+              </div>
+              <div className="contact-detail-item">
+                <span className="detail-label">LOCATION</span>
+                <span className="detail-value">Indonesia • Worldwide</span>
               </div>
             </div>
           </div>
@@ -558,22 +525,23 @@ export default function App() {
                   {copied ? '✓ Copied' : 'Copy Email'}
                 </button>
                 <a 
-                  href={inquiryMailto} 
+                  href={mailtoLink} 
                   className="btn-pill btn-pill-primary"
                 >
-                  Send Inquiry ➔
+                  Send Email ➔
                 </a>
               </div>
             </div>
 
             <div className="contact-social-links">
-              <a href="https://github.com/Mridhohm/aldhodev" target="_blank" rel="noopener noreferrer" className="contact-social-link">GITHUB REPO</a>
-              <a href={`mailto:${email}`} className="contact-social-link">DIRECT EMAIL</a>
-              <a href="#work" className="contact-social-link">SELECTED WORKS</a>
+              <a href="https://github.com/Mridhohm/aldhodev" target="_blank" rel="noopener noreferrer" className="contact-social-link">GITHUB</a>
+              <a href={`mailto:${email}`} className="contact-social-link">EMAIL</a>
+              <a href="#work" className="contact-social-link">SELECTED WORK</a>
+              <a href="#" className="contact-social-link">BACK TO TOP ↑</a>
             </div>
 
             <div className="contact-copyright">
-              ALL RIGHTS RESERVED © {new Date().getFullYear()} ALDHODEV STUDIO • HIGH-PERFORMANCE WEB ENGINEERING
+              © {new Date().getFullYear()} ALDHODEV STUDIO • INDEPENDENT WEB DESIGN & DEVELOPMENT
             </div>
           </div>
         </div>

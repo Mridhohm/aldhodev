@@ -1049,86 +1049,81 @@ button {
 }
 
 /* ========================================================
-   Interactive Scope / Project Estimator in Contact
+   Clean Studio Contact Card (Spencer Gabor Style)
    ======================================================== */
-.scope-builder-box {
+.contact-card-box {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--card-radius);
-  padding: 2.25rem;
-  max-width: 860px;
-  margin: 0 auto 3rem auto;
-  text-align: left;
+  padding: 3rem 2.5rem;
+  max-width: 820px;
+  margin: 0 auto 3.5rem auto;
+  text-align: center;
   box-shadow: var(--card-shadow);
 }
 
-.scope-header {
-  margin-bottom: 1.75rem;
-  text-align: center;
-}
-
-.scope-tag {
+.contact-tag {
   display: inline-block;
-  padding: 0.25rem 0.75rem;
+  padding: 0.28rem 0.85rem;
   border-radius: 100px;
   background: var(--bg-secondary);
   font-family: var(--font-heading);
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   color: var(--text-muted);
-  margin-bottom: 0.65rem;
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
 }
 
-.scope-header h3 {
+.contact-card-headline {
   font-family: var(--font-heading);
-  font-size: 1.35rem;
+  font-size: clamp(1.4rem, 3.5vw, 2.2rem);
   font-weight: 700;
+  line-height: 1.25;
   color: var(--text-main);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
 }
 
-.scope-group {
-  margin-bottom: 1.5rem;
+.contact-card-sub {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 620px;
+  margin: 0 auto 2.25rem auto;
 }
 
-.scope-label {
+.contact-details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  border-top: 1px solid var(--border);
+  padding-top: 2rem;
+  text-align: center;
+}
+
+.contact-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.detail-label {
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 0.65rem;
 }
 
-.scope-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
-
-.scope-pill-btn {
-  padding: 0.6rem 1.1rem;
-  border-radius: 100px;
-  border: 1.5px solid var(--border);
-  background: var(--bg-secondary);
-  color: var(--text-main);
+.detail-value {
   font-family: var(--font-heading);
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  transition: var(--transition);
-}
-
-.scope-pill-btn:hover {
-  border-color: var(--text-main);
-  transform: translateY(-2px);
-}
-
-.scope-pill-btn.active {
-  background: var(--btn-primary-bg);
-  color: var(--btn-primary-text);
-  border-color: var(--btn-primary-bg);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  color: var(--text-main);
 }
 
 /* ========================================================
@@ -1339,11 +1334,11 @@ button {
     flex-direction: column;
     gap: 0.75rem;
   }
-  .scope-builder-box {
-    padding: 1.5rem 1.2rem;
+  .contact-card-box {
+    padding: 2rem 1.25rem;
   }
-  .scope-pill-btn {
-    width: 100%;
-    text-align: center;
+  .contact-details-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 }
