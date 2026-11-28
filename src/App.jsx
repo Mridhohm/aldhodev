@@ -239,7 +239,6 @@ export default function App() {
 
           <div className="navbar-actions">
             <a href="#work" className="nav-text-link">Work</a>
-            <a href="#proof" className="nav-text-link">Proof</a>
             <a href="#contact" className="nav-cta-btn">Let's Talk</a>
           </div>
         </div>
@@ -427,86 +426,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Editorial Engineering Benchmarks (Spencer Gabor Minimalist Style) */}
-      <section id="proof" className="proof-section">
-        <div className="container">
-          <div className="section-header-sg" style={{ marginBottom: '2.5rem' }}>
-            <h2>ENGINEERING BENCHMARKS</h2>
-            <p>Direct architectural performance metrics against legacy web builders</p>
-          </div>
 
-          {/* 4 Stark Editorial Benchmark Cards */}
-          <div className="benchmark-stat-grid">
-            <div className="benchmark-stat-card">
-              <div className="benchmark-number">100</div>
-              <div className="benchmark-label">LIGHTHOUSE AUDIT</div>
-              <p className="benchmark-detail">Flawless 100/100 score on Core Web Vitals, Accessibility & SEO.</p>
-            </div>
-
-            <div className="benchmark-stat-card">
-              <div className="benchmark-number">&lt;0.4s</div>
-              <div className="benchmark-label">FIRST CONTENTFUL PAINT</div>
-              <p className="benchmark-detail">Global edge CDN deployment delivering sub-second paints worldwide.</p>
-            </div>
-
-            <div className="benchmark-stat-card">
-              <div className="benchmark-number">64KB</div>
-              <div className="benchmark-label">TOTAL ASSET PAYLOAD</div>
-              <p className="benchmark-detail">Handcrafted React 19 architecture with zero unused theme scripts.</p>
-            </div>
-
-            <div className="benchmark-stat-card">
-              <div className="benchmark-number">0.00</div>
-              <div className="benchmark-label">CUMULATIVE LAYOUT SHIFT</div>
-              <p className="benchmark-detail">Engineered zero visual jumps or CLS jitter on mobile screens.</p>
-            </div>
-          </div>
-
-          {/* Minimalist Brutalist Architectural Comparison Matrix */}
-          <div className="benchmark-matrix-card">
-            <div className="matrix-table-wrapper">
-              <table className="matrix-table">
-                <thead>
-                  <tr>
-                    <th style={{ width: '32%' }}>ARCHITECTURAL SPECIFICATION</th>
-                    <th style={{ width: '34%' }}>LEGACY CMS / WP BUILDERS</th>
-                    <th style={{ width: '34%' }} className="matrix-highlight-col">
-                      <span className="matrix-brand-tag">ALDHODEV ARCHITECTURE</span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className="matrix-spec-name">Core Web Vitals & Load Speed</td>
-                    <td className="matrix-legacy-cell">3.8s – 5.5s (Heavy TTI penalty)</td>
-                    <td className="matrix-aldho-cell">&lt; 400ms (Instantaneous paint)</td>
-                  </tr>
-                  <tr>
-                    <td className="matrix-spec-name">JavaScript & Asset Weight</td>
-                    <td className="matrix-legacy-cell">2.8 MB+ (Unused plugins & CSS bloat)</td>
-                    <td className="matrix-aldho-cell">64 KB (Handcrafted lean bundle)</td>
-                  </tr>
-                  <tr>
-                    <td className="matrix-spec-name">Edge Network Infrastructure</td>
-                    <td className="matrix-legacy-cell">Single shared web host server</td>
-                    <td className="matrix-aldho-cell">Distributed Cloudflare edge CDN</td>
-                  </tr>
-                  <tr>
-                    <td className="matrix-spec-name">Vulnerability & Maintenance</td>
-                    <td className="matrix-legacy-cell">Constant plugin vulnerabilities & patches</td>
-                    <td className="matrix-aldho-cell">Zero database attack surface</td>
-                  </tr>
-                  <tr>
-                    <td className="matrix-spec-name">Commercial Lead Conversion</td>
-                    <td className="matrix-legacy-cell">High bounce rate from initial lag</td>
-                    <td className="matrix-aldho-cell">High-converting quote dispatch flow</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Why International Clients Choose aldhodev */}
       <section className="international-section">

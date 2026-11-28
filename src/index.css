@@ -880,153 +880,7 @@ button {
   opacity: 0.75;
 }
 
-/* ========================================================
-   Editorial Engineering Benchmarks (Spencer Gabor Style)
-   ======================================================== */
-.proof-section {
-  padding: 6.5rem 0;
-  background: var(--bg-subtle);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
 
-.benchmark-stat-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  max-width: 1080px;
-  margin: 0 auto 3rem auto;
-}
-
-.benchmark-stat-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 2rem 1.5rem;
-  text-align: left;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-  transition: var(--transition);
-  display: flex;
-  flex-direction: column;
-}
-
-.benchmark-stat-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--card-shadow);
-  border-color: var(--text-main);
-}
-
-.benchmark-number {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5vw, 3.75rem);
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  color: var(--text-main);
-  margin-bottom: 0.75rem;
-}
-
-.benchmark-label {
-  font-family: var(--font-heading);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 0.5rem;
-}
-
-.benchmark-detail {
-  font-size: 0.88rem;
-  color: var(--text-faded);
-  line-height: 1.45;
-  margin-top: auto;
-}
-
-/* Minimalist Architectural Comparison Matrix */
-.benchmark-matrix-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--card-radius);
-  overflow: hidden;
-  box-shadow: var(--card-shadow);
-  max-width: 1080px;
-  margin: 0 auto;
-}
-
-.matrix-table-wrapper {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.matrix-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-.matrix-table th {
-  padding: 1.25rem 1.75rem;
-  font-family: var(--font-heading);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border);
-}
-
-.matrix-highlight-col {
-  background: rgba(0, 0, 0, 0.03);
-}
-
-[data-theme="dark"] .matrix-highlight-col {
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.matrix-brand-tag {
-  display: inline-block;
-  background: var(--btn-primary-bg);
-  color: var(--btn-primary-text);
-  padding: 0.28rem 0.75rem;
-  border-radius: 100px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.matrix-table td {
-  padding: 1.25rem 1.75rem;
-  border-bottom: 1px solid var(--border);
-  font-family: var(--font-heading);
-  font-size: 0.92rem;
-  transition: background-color 0.2s ease;
-}
-
-.matrix-table tr:last-child td {
-  border-bottom: none;
-}
-
-.matrix-table tr:hover td {
-  background: var(--bg-subtle);
-}
-
-.matrix-spec-name {
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.matrix-legacy-cell {
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.matrix-aldho-cell {
-  color: var(--text-main);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
 
 /* ========================================================
    International Advantage (Why Global Clients Choose Us)
@@ -1464,9 +1318,6 @@ button {
   .advantage-grid {
     grid-template-columns: 1fr;
   }
-  .benchmark-stat-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .fanned-card {
     width: 180px;
     height: 210px;
@@ -1503,13 +1354,6 @@ button {
   .contact-social-links {
     flex-direction: column;
     gap: 0.75rem;
-  }
-  .benchmark-stat-grid {
-    grid-template-columns: 1fr;
-  }
-  .matrix-table th, .matrix-table td {
-    padding: 1rem 1.15rem;
-    font-size: 0.82rem;
   }
   .scope-builder-box {
     padding: 1.5rem 1.2rem;
