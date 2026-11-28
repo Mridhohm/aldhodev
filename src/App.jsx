@@ -50,22 +50,51 @@ export default function App() {
     setTimeout(() => setCopied(false), 2200);
   };
 
-  const projects = [
+  // 1. Featured Work (2 Highlighted Flagship Websites)
+  const featuredProjects = [
     {
-      id: 1,
+      id: "featured-1",
+      title: "Dil's Cafe",
+      location: "Handcrafted Bakes & Artisan Coffee",
+      pill: "DIL'S CAFE",
+      tags: ["Artisan F&B", "Interactive Menu", "Tailwind CSS", "High Conversion"],
+      description: "Modern dining and cafe portal designed for handcrafted bakes and artisan coffee. Features curated interactive menus, warm aesthetic storytelling, and frictionless table bookings.",
+      image: "/dilscafe.jpg",
+      liveUrl: "https://dilscafe.pages.dev/",
+      metrics: "<450ms Load Speed • Mobile Ordering Flow"
+    },
+    {
+      id: "featured-2",
+      title: "Indonesia Bolehh!!",
+      location: "Lucky Plaza, Orchard Road · Singapore",
+      pill: "INDOBOLEH",
+      tags: ["F&B Collective", "Singapore", "Street Food", "High Traffic"],
+      description: "Singapore's premier Indonesian street food collective portal. Showcases 5 iconic heritage stalls under one roof with prominent order delivery integrations and store locator.",
+      image: "/indoboleh.jpg",
+      liveUrl: "https://indobolehhh.pages.dev/",
+      metrics: "5 Iconic Stalls • Instant Delivery Dispatch"
+    }
+  ];
+
+  // 2. More Work / Prototype Vault (International Trade & Service Platforms)
+  const moreProjects = [
+    {
+      id: "vault-1",
       title: "DVF Plumbing & Gas",
       location: "Ellenbrook, Western Australia",
+      browserUrl: "dvfplumbing.pages.dev",
       pill: "DVF PLUMBING",
       tags: ["React 19", "Vite", "Local SEO", "High Conversion"],
       description: "Western Australia's premier licensed plumbing & gas platform. Engineered for maximum quote conversions and local search dominance.",
       image: "/dvf.jpg",
       liveUrl: "https://dvfplumbing.pages.dev/",
-      metrics: "100% Lighthouse • Instant Quote Flow"
+      metrics: "100% Lighthouse Score • Instant Quote Flow"
     },
     {
-      id: 2,
+      id: "vault-2",
       title: "Lowtide Plumbing & Gasfitting",
       location: "Geelong & Armstrong Creek, Victoria",
+      browserUrl: "lowtide-plumbing.pages.dev",
       pill: "LOWTIDE GAS",
       tags: ["React", "Vanilla CSS", "Mobile First", "0.4s TTI"],
       description: "Sleek service portal for Geelong & Armstrong Creek. Features instant booking components and zero layout shift on mobile devices.",
@@ -74,15 +103,16 @@ export default function App() {
       metrics: "0.4s TTI • Zero Cumulative Layout Shift"
     },
     {
-      id: 3,
+      id: "vault-3",
       title: "Sheet Hot Roofing",
       location: "Melbourne, Australia",
+      browserUrl: "sheet-hot-roofing-18n.pages.dev",
       pill: "SHEET HOT ROOFING",
       tags: ["HTML5", "Modern CSS", "Micro-Interactions", "Lead Capture"],
       description: "High-impact trade website for Melbourne Colorbond roofing specialists with prominent CTAs and instant quote dispatch.",
       image: "/sheethot.jpg",
       liveUrl: "https://sheet-hot-roofing-18n.pages.dev/",
-      metrics: "<400ms First Contentful Paint"
+      metrics: "<400ms First Contentful Paint • Lead Capture"
     }
   ];
 
@@ -90,7 +120,7 @@ export default function App() {
     {
       num: "01",
       title: "Async-First & Global Reach",
-      desc: "Streamlined collaboration across US, Australia, and European timezones. Crystal-clear Loom video walk-throughs, continuous staging links, and transparent milestones."
+      desc: "Streamlined collaboration across US, Australia, Singapore, and European timezones. Crystal-clear Loom video walk-throughs, continuous staging links, and transparent milestones."
     },
     {
       num: "02",
@@ -100,7 +130,7 @@ export default function App() {
     {
       num: "03",
       title: "Engineered for Conversion",
-      desc: "Every visual hierarchy, CTA placement, and typography choice is designed to convert visitors into booked client consultations and high-ticket service quotes."
+      desc: "Every visual hierarchy, CTA placement, and typography choice is designed to convert visitors into booked client consultations, diners, and high-ticket service quotes."
     }
   ];
 
@@ -111,7 +141,7 @@ export default function App() {
     "REACT 19 ARCHITECTURE",
     "ZERO TEMPLATE BLOAT",
     "HIGH-CONVERSION DESIGN",
-    "AUSTRALIA & GLOBAL TRADES",
+    "AUSTRALIA & SINGAPORE CLIENTS",
     "EDGE CDN SPEED",
     "LOCAL SEARCH DOMINANCE"
   ];
@@ -135,7 +165,7 @@ export default function App() {
         aria-hidden="true"
       />
 
-      {/* Live Animated Background Layer: Monochrome Black/Charcoal Orbs */}
+      {/* Live Animated Background Layer: Retained Monochrome Black/Charcoal Orbs */}
       <div className="ambient-bg-layer" aria-hidden="true">
         <div className="ambient-dot-grid"></div>
         <div className="ambient-orb ambient-orb-1"></div>
@@ -191,51 +221,51 @@ export default function App() {
           {/* Spencer Gabor Style: Balanced, Fanned Card Showcase with Live Bobbing */}
           <div className="tilted-stack-container">
             <div className="tilted-fan-row">
-              {/* Card 1: DVF Plumbing */}
+              {/* Card 1: Dil's Cafe */}
               <a
-                href={projects[0].liveUrl}
+                href="https://dilscafe.pages.dev/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="fanned-card fanned-card-1"
-                title={`${projects[0].title} — Live Site`}
+                title="Dil's Cafe — Live Site"
               >
                 <div className="fanned-card-inner">
                   <div className="fanned-img-box">
-                    <img src={projects[0].image} alt={projects[0].title} className="fanned-img" />
+                    <img src="/dilscafe.jpg" alt="Dil's Cafe" className="fanned-img" />
                   </div>
-                  <div className="fanned-badge">{projects[0].pill}</div>
+                  <div className="fanned-badge">DIL'S CAFE</div>
                 </div>
               </a>
 
-              {/* Card 2: Lowtide Gas */}
+              {/* Card 2: Indonesia Bolehh */}
               <a
-                href={projects[1].liveUrl}
+                href="https://indobolehhh.pages.dev/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="fanned-card fanned-card-2"
-                title={`${projects[1].title} — Live Site`}
+                title="Indonesia Bolehh — Live Site"
               >
                 <div className="fanned-card-inner">
                   <div className="fanned-img-box">
-                    <img src={projects[1].image} alt={projects[1].title} className="fanned-img" />
+                    <img src="/indoboleh.jpg" alt="Indonesia Bolehh" className="fanned-img" />
                   </div>
-                  <div className="fanned-badge">{projects[1].pill}</div>
+                  <div className="fanned-badge">INDOBOLEH</div>
                 </div>
               </a>
 
-              {/* Card 3: Sheet Hot Roofing */}
+              {/* Card 3: DVF Plumbing */}
               <a
-                href={projects[2].liveUrl}
+                href="https://dvfplumbing.pages.dev/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="fanned-card fanned-card-3"
-                title={`${projects[2].title} — Live Site`}
+                title="DVF Plumbing & Gas — Live Site"
               >
                 <div className="fanned-card-inner">
                   <div className="fanned-img-box">
-                    <img src={projects[2].image} alt={projects[2].title} className="fanned-img" />
+                    <img src="/dvf.jpg" alt="DVF Plumbing" className="fanned-img" />
                   </div>
-                  <div className="fanned-badge">{projects[2].pill}</div>
+                  <div className="fanned-badge">DVF PLUMBING</div>
                 </div>
               </a>
 
@@ -275,16 +305,16 @@ export default function App() {
         </div>
       </section>
 
-      {/* Featured Work (Spencer Gabor 3-Column Pill Showcase) */}
+      {/* Featured Work: 2 Flagship Projects (Dil's Cafe & Indonesia Bolehh) */}
       <section id="work" className="featured-section">
         <div className="container">
           <div className="section-header-sg">
             <h2>FEATURED WORK</h2>
-            <p>Select recent and notable projects built for international clients</p>
+            <p>Flagship digital platforms crafted for modern culinary & collective brands</p>
           </div>
 
-          <div className="featured-grid">
-            {projects.map((item) => (
+          <div className="featured-grid-2">
+            {featuredProjects.map((item) => (
               <div key={item.id} className="featured-card">
                 <a 
                   href={item.liveUrl} 
@@ -299,9 +329,15 @@ export default function App() {
                 {/* Pill Tag */}
                 <div className="featured-pill">{item.pill}</div>
 
-                <div style={{ marginTop: '0.75rem' }}>
+                <div style={{ marginTop: '0.85rem' }}>
                   <h3 className="featured-card-title">{item.title}</h3>
                   <div className="featured-card-loc">{item.location}</div>
+                </div>
+
+                <div className="vault-tag-row" style={{ justifyContent: 'center', marginTop: '0.6rem' }}>
+                  {item.tags.map((t, idx) => (
+                    <span key={idx} className="vault-tag">{t}</span>
+                  ))}
                 </div>
 
                 <p className="featured-card-desc">{item.description}</p>
@@ -344,29 +380,51 @@ export default function App() {
         </div>
       </section>
 
-      {/* More Work / Specs */}
+      {/* More Work / Specs (Polished Browser-Framed Thumbnails) */}
       <section className="more-work-section">
         <div className="container">
           <div className="section-header-sg">
             <h2>MORE WORK & SPECS</h2>
-            <p>Inspect the engineering benchmarks & live deployments</p>
+            <p>High-conversion commercial & trade web architectures</p>
           </div>
 
           <div className="more-work-grid">
-            {projects.map((p) => (
+            {moreProjects.map((p) => (
               <div key={p.id} className="vault-item">
-                <div className="vault-item-media">
-                  <img src={p.image} alt={p.title} className="vault-item-img" />
+                {/* Clean Browser Mockup Frame for thumbnail */}
+                <div className="browser-mockup">
+                  <div className="browser-topbar">
+                    <div className="browser-dots">
+                      <span className="b-dot b-dot-red"></span>
+                      <span className="b-dot b-dot-yellow"></span>
+                      <span className="b-dot b-dot-green"></span>
+                    </div>
+                    <div className="browser-url-pill">{p.browserUrl}</div>
+                  </div>
+                  <div className="vault-item-media">
+                    <img src={p.image} alt={p.title} className="vault-item-img" />
+                  </div>
                 </div>
-                <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.25rem', fontWeight: 700 }}>{p.title}</h3>
+
+                <div style={{ marginTop: '1.25rem' }}>
+                  <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.25rem', fontWeight: 700 }}>
+                    {p.title}
+                  </h3>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-faded)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: '0.2rem' }}>
+                    {p.location}
+                  </div>
+                </div>
+
                 <div className="vault-tag-row">
                   {p.tags.map((t, idx) => (
                     <span key={idx} className="vault-tag">{t}</span>
                   ))}
                 </div>
+
                 <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '1.25rem', flexGrow: 1 }}>
                   {p.metrics}
                 </p>
+
                 <a 
                   href={p.liveUrl} 
                   target="_blank" 
